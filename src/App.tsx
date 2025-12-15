@@ -1,32 +1,54 @@
 import {useState} from 'react';
-
-import { Task } from './type';
+import type { Task, Filter } from './type';
 import TaskInput from './components/TaskInput';
 import TaskList from './components/TaskList';
+import TaskFilter from './components/TaskFilter';
 
 
 function App() {
-  const [tasks, setTasks] = useState<Task[]>([])
 
+  const [tasks, setTasks] = useState<Task[]>([]);
+  const [filter, setFilter] = useState<Filter>("all");
+
+  //add task function
   const addTask = (title: string) => {
-    // Function to add a new task
+    const newTask: Task = {
+      id: Date.now(),
+      title,
+      completed: false,
+    };
+
+    setTasks((prev => [...prev, newTask]))
   }
-const toggleTask => (id: string) =>{
-    // Function to toggle task completion
-}
 
-const deleteTask = (id: string) =>{
-    // Function to delete a task
-}
+  //toggle task completion
+  const toggleTask = (id: number) => {
+    setTasks(prev => prev.map(task => task.id === id ? {...task, completed: !task.completed}: task))
+  }
 
+  //delete task
+  const deleteTask = (id: number) =>{
+    setTasks(prev => prev.filter(task => task.id !== id))
+  }
+
+  //filter tasks
+  const filteredTasks = tasks.filter(task => {
+    if (filter === "active") return !task.completed;
+    if (filter === "completed") return task.completed;
+    return true;
+  })
 return (
     <div>
-      <TaskInput onAddTask={addTask} />
-      <TaskList
-        tasks={tasks}
-        onToggleTask={toggleTask}
-        onDeleteTask={deleteTask}
-      />  
+      <h1>Task manager</h1>
+
+      <TaskInput onAddTask={addTask}/>
+      <TaskFilter filter={filter} onFilterChange={setFilter} />
+
+  <TaskList 
+  tasks={filteredTasks}
+  onToggle={toggleTask}
+  onDelete={deleteTask}
+  />
     </div>
 )
 
