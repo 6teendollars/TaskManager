@@ -5,19 +5,14 @@ type TaskInputProps = {
 }
 
 function TaskInput({ onAddTask }: TaskInputProps){
-    //local state to manage input value
-    //handle submit / button click
     const [title, setTitle] = useState("")
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         setTitle(e.target.value);
-        // console.log(e.target.value);
     }
 
     const handleAddTask = () => {
-        //   console.log("Task added:", title);
-        if(title.trim())return;
-
+        if(!title.trim())return;
         onAddTask(title);
         setTitle("");
       
