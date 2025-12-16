@@ -38,7 +38,7 @@ function App() {
     return true;
   })
 return (
-    <div>
+    <div className='mt-4 max-w-md mx-auto p-4 bg-white rounded shadow'>
       <h1>Task manager</h1>
 
       <TaskInput onAddTask={addTask}/>

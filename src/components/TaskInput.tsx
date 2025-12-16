@@ -20,8 +20,8 @@ function TaskInput({ onAddTask }: TaskInputProps){
 
 return (
     <div>
-        <input type="text" value={title} onChange={handleChange} placeholder="add new task"/>
-        <button onClick={handleAddTask}>Add</button>
+        <input type="text" value={title} onChange={handleChange} placeholder="add new task" className="border 2px black rounded-sm p-2"/>
+        <button onClick={handleAddTask} className="border black 1px m-4 p-2">Add</button>
     </div>
 )
 

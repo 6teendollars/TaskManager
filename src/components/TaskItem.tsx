@@ -8,13 +8,16 @@ type TaskItemProps = {
 
 function TaskItem({ task, onToggle, onDelete }: TaskItemProps) {
     return (
-        <li>
+        <li className="flex items-center justify-between mb-2">
             <input
                 type="checkbox"
                 checked={task.completed}
                 onChange={() => onToggle(task.id)}
+                className='mr-2'
             />
-            {task.title}
+            <span
+            className={`translation-all duration-200 ${task.completed ? 'line-through text-gray-500 opacity-60' : ''}`}
+            >{task.title}</span>       
             <button onClick={() => onDelete(task.id)}>x</button>
         </li>
     );
